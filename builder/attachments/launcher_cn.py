@@ -21,7 +21,6 @@ def save_config(args):
         "disable_auto_launch": args.disable_auto_launch,
         "disable_smart_memory": args.disable_smart_memory,
         "lowvram": args.lowvram,
-        "disable_ipex_optimize": args.disable_ipex_optimize,
         "async_offload": args.async_offload,
         "extra_args": args.extra_args,
     }
@@ -134,11 +133,6 @@ def main():
                             action='store_true',
                             help='更“节约”地使用显存， 牺牲速度， 仅建议显存不足时开启 (--lowvram)',
                             default=saved_config.get("lowvram", False) if saved_config else False)
-    launch_tab.add_argument('--disable_ipex_optimize', 
-                            metavar='禁用 IPEX 优化', 
-                            action='store_true',
-                            help='禁用 Intel Extension for PyTorch 优化， 便于排错 (--disable-ipex-optimize)',
-                            default=saved_config.get("disable_ipex_optimize", False) if saved_config else False)
     launch_tab.add_argument('--async_offload', 
                             metavar='异步权重卸载', 
                             action='store_true',
@@ -199,8 +193,6 @@ def main():
         command.append('--disable-smart-memory')
     if args.lowvram:
         command.append('--lowvram')
-    if args.disable_ipex_optimize:
-        command.append('--disable-ipex-optimize')
     if args.async_offload:
         command.append('--async-offload')
 

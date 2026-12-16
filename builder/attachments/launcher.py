@@ -21,7 +21,6 @@ def save_config(args):
         "disable_auto_launch": args.disable_auto_launch,
         "disable_smart_memory": args.disable_smart_memory,
         "lowvram": args.lowvram,
-        "disable_ipex_optimize": args.disable_ipex_optimize,
         "async_offload": args.async_offload,
         "extra_args": args.extra_args,
     }
@@ -98,11 +97,6 @@ def main():
                             action='store_true',
                             help='More conservative VRAM usage, reduce speed, recommended only when VRAM is insufficient (--lowvram)',
                             default=saved_config.get("lowvram", False) if saved_config else False)
-    launch_tab.add_argument('--disable_ipex_optimize', 
-                            metavar='Disable IPEX Optimization', 
-                            action='store_true',
-                            help='Disable Intel Extension for PyTorch Optimization when loading models, for debugging (--disable-ipex-optimize)',
-                            default=saved_config.get("disable_ipex_optimize", False) if saved_config else False)
     launch_tab.add_argument('--async_offload', 
                             metavar='Async Weight Offload', 
                             action='store_true',
@@ -160,8 +154,6 @@ def main():
         command.append('--disable-smart-memory')
     if args.lowvram:
         command.append('--lowvram')
-    if args.disable_ipex_optimize:
-        command.append('--disable-ipex-optimize')
     if args.async_offload:
         command.append('--async-offload')
 
