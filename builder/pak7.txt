@@ -10,9 +10,11 @@ git+https://github.com/cozy-comfyui/cozy_comfy.git
 gpytoolbox
 hydra-core
 iopath
+khatt
 loguru
 peft
 protobuf
 pydub
 pymatting
 Requests
+yapf
