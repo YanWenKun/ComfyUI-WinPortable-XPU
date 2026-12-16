@@ -20,6 +20,7 @@ def save_config(args):
         "github_endpoint": args.github_endpoint,
         "disable_auto_launch": args.disable_auto_launch,
         "disable_smart_memory": args.disable_smart_memory,
+        "use_split_cross_attention": args.use_split_cross_attention,
         "lowvram": args.lowvram,
         "async_offload": args.async_offload,
         "extra_args": args.extra_args,
@@ -128,6 +129,11 @@ def main():
                             action='store_true',
                             help='Intel GPU 建议勾选， 更频繁地将显存中的模型卸载到内存中， 减少显存泄露 (--disable-smart-memory)',
                             default=saved_config.get("disable_smart_memory", False) if saved_config else True)
+    launch_tab.add_argument('--use_split_cross_attention', 
+                            metavar='使用拆分交叉注意力', 
+                            action='store_true',
+                            help='通过将注意力计算拆分来显著降低显存占用，牺牲计算速度 (--use-split-cross-attention --disable-xformers)',
+                            default=saved_config.get("use_split_cross_attention", False) if saved_config else False)
     launch_tab.add_argument('--lowvram', 
                             metavar='低显存模式', 
                             action='store_true',
@@ -191,6 +197,9 @@ def main():
         command.append('--disable-auto-launch')
     if args.disable_smart_memory:
         command.append('--disable-smart-memory')
+    if args.use_split_cross_attention:
+        command.append('--use-split-cross-attention')
+        command.append('--disable-xformers')
     if args.lowvram:
         command.append('--disable-dynamic-vram')
         command.append('--lowvram')
