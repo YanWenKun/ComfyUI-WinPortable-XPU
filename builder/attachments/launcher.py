@@ -95,7 +95,7 @@ def main():
     launch_tab.add_argument('--lowvram', 
                             metavar='Low VRAM Mode', 
                             action='store_true',
-                            help='More conservative VRAM usage, reduce speed, recommended only when VRAM is insufficient (--lowvram)',
+                            help='More conservative VRAM usage, reduce speed, recommended only when VRAM is insufficient (--lowvram --disable-dynamic-vram)',
                             default=saved_config.get("lowvram", False) if saved_config else False)
     launch_tab.add_argument('--async_offload', 
                             metavar='Async Weight Offload', 
@@ -153,6 +153,7 @@ def main():
     if args.disable_smart_memory:
         command.append('--disable-smart-memory')
     if args.lowvram:
+        command.append('--disable-dynamic-vram')
         command.append('--lowvram')
     if args.async_offload:
         command.append('--async-offload')

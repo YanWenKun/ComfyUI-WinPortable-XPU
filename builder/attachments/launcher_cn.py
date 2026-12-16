@@ -131,7 +131,7 @@ def main():
     launch_tab.add_argument('--lowvram', 
                             metavar='低显存模式', 
                             action='store_true',
-                            help='更“节约”地使用显存， 牺牲速度， 仅建议显存不足时开启 (--lowvram)',
+                            help='更“节约”地使用显存， 牺牲速度， 仅建议显存不足时开启 (--lowvram --disable-dynamic-vram)',
                             default=saved_config.get("lowvram", False) if saved_config else False)
     launch_tab.add_argument('--async_offload', 
                             metavar='异步权重卸载', 
@@ -192,6 +192,7 @@ def main():
     if args.disable_smart_memory:
         command.append('--disable-smart-memory')
     if args.lowvram:
+        command.append('--disable-dynamic-vram')
         command.append('--lowvram')
     if args.async_offload:
         command.append('--async-offload')
