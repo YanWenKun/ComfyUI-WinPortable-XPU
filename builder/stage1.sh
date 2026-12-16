@@ -37,7 +37,7 @@ $pip_exe install notebook pyparsing
 $pip_exe install --no-deps compel
 
 # Install comfyui-frontend-package, version determined by ComfyUI release version.
-latest_tag=$(curl -sL https://api.github.com/repos/Comfy-Org/ComfyUI/tags | jq -r '.[0].name')
+latest_tag=$(curl -sL https://api.github.com/repos/Comfy-Org/ComfyUI/releases/latest | jq -r '.tag_name')
 $pip_exe install -r "https://github.com/Comfy-Org/ComfyUI/raw/refs/tags/${latest_tag}/requirements.txt"
 
 $pip_exe install -r "$workdir"/pakP.txt

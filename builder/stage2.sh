@@ -33,7 +33,8 @@ git clone https://github.com/Comfy-Org/ComfyUI.git \
     "$workdir"/ComfyUI_Windows_portable/ComfyUI
 # Use latest stable version (has a release tag)
 cd "$workdir"/ComfyUI_Windows_portable/ComfyUI
-git reset --hard "$(git tag | grep -e '^v' | sort -V | tail -1)"
+latest_tag=$(curl -sL https://api.github.com/repos/Comfy-Org/ComfyUI/releases/latest | jq -r '.tag_name')
+git reset --hard "${latest_tag}"
 # Clear models folder (will restore in the next stage)
 rm -vrf models
 mkdir models
