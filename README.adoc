@@ -60,9 +60,9 @@ https://www.intel.com/content/www/us/en/products/docs/discrete-gpus/arc/software
 
 . Install the latest VC++ Runtime
 (
-https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version[Microsoft Page]
+https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-180#latest-supported-redistributable-version[Microsoft Page]
 |
-https://aka.ms/vs/17/release/vc_redist.x64.exe[Direct Download]
+https://aka.ms/vc14/vc_redist.x64.exe[Direct Download]
 )
 
 . Download the package from the

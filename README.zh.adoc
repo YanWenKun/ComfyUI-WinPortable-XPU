@@ -59,9 +59,9 @@ https://github.com/ltdrdata/ComfyUI-Impact-Pack[Impact Pack]
 
 . 安装好最新 VC++ 运行时
 （
-https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version[微软页面]
+https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-180#latest-supported-redistributable-version[微软页面]
 |
-https://aka.ms/vs/17/release/vc_redist.x64.exe[直接下载]
+https://aka.ms/vc14/vc_redist.x64.exe[直接下载]
 ）
 
 . 在
